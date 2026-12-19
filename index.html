@@ -78,6 +78,15 @@
     background: linear-gradient(90deg, var(--violet), var(--violet-hi));
     box-shadow: 0 0 40px rgba(168,85,247,.6);
   }
+  .about {
+    margin-top: 44px; width: min(640px, 100%); text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+  }
+  .about h2 { margin: 0 0 10px; font-size: 1.5rem; font-style: italic; font-weight: 900; text-transform: uppercase; }
+  .about p { color: var(--muted); line-height: 1.6; margin: 0 0 14px; font-size: 1rem; }
+  .about ul { margin: 0 0 16px; padding-left: 20px; color: var(--text); line-height: 1.8; }
+  .about li::marker { color: var(--violet-hi); }
+  .warn { color: #fbbf24; font-weight: 700; font-size: .95rem; margin: 0; }
 </style>
 </head>
 <body>
@@ -97,6 +106,19 @@
     <div class="box"><span class="num" id="s">00</span><span class="label">Sekunden</span></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
+
+  <section class="about">
+    <h2>CFW Builder</h2>
+    <p>Der CFW Builder ist ein Werkzeug, mit dem du dir deine eigene Custom Firmware (CFW) für den Ninebot Max G3 und den ZT3 zusammenstellst. Du wählst deinen Roller, stellst alles nach deinen Wünschen ein und bekommst am Ende eine fertige Firmware-ZIP-Datei zum Flashen.</p>
+    <ul>
+      <li>Roller auswählen: Max G3 oder ZT3</li>
+      <li>Einstellungen bequem per Regler anpassen, zum Beispiel Feldschwächung mit Stärke, Einsatzgeschwindigkeit und Rampe</li>
+      <li>Früheres Einsetzen bei niedrigem Akku mit eigener Schwelle</li>
+      <li>Fertige Presets nutzen und eigene Presets speichern</li>
+      <li>Mit einem Klick die ZIP-Datei erstellen</li>
+    </ul>
+    <p class="warn">Nur auf abgesperrtem oder privatem Gelände testen.</p>
+  </section>
 
 <script>
   // Ziel: 30.12.2026, 00:00 Uhr (lokale Zeit des Besuchers)
