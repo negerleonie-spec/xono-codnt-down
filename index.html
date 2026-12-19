@@ -5,140 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XONO X4 – Online am 30.12.</title>
 <style>
-  :root {
-    color-scheme: dark;
-    --bg: #07070f;
-    --card: #12121f;
-    --line: #26264a;
-    --violet: #7c3aed;
-    --violet-hi: #a855f7;
-    --text: #f4f3ff;
-    --muted: #9a98c0;
-    --green: #34d399;
-  }
   * { box-sizing: border-box; }
-  html, body { min-height: 100%; margin: 0; }
   body {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background:
-      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(124,58,237,.35), transparent 70%),
-      var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    text-align: center; padding: 28px 18px;
+    margin: 0; padding: 40px 18px 60px;
+    background: #07070f; color: #f4f3ff;
+    font-family: Arial, Helvetica, sans-serif; text-align: center;
   }
+  .wrap { max-width: 680px; margin: 0 auto; }
   .badge {
-    display: inline-block; font-size: .8rem; font-weight: 600; color: var(--green);
-    border: 1px solid rgba(52,211,153,.5); background: rgba(52,211,153,.1);
-    padding: 5px 14px; border-radius: 999px; margin-bottom: 22px;
+    display: inline-block; font-size: 14px; font-weight: bold; color: #34d399;
+    border: 1px solid #34d399; padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
   }
   h1 {
-    font-size: clamp(3rem, 14vw, 7rem); margin: 0 0 6px;
-    font-weight: 900; font-style: italic; letter-spacing: -.02em; text-transform: uppercase;
-    text-shadow: 0 0 40px rgba(168,85,247,.55);
+    font-size: 64px; margin: 0 0 8px; font-weight: 900; font-style: italic;
+    text-transform: uppercase; color: #ffffff; text-shadow: 0 0 30px #a855f7;
   }
-  .step {
-    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
-    margin: 0 0 34px; font-weight: 700;
-  }
-  .step::before {
-    content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px;
-    background: var(--violet); border-radius: 2px; vertical-align: middle;
-  }
+  .sub { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #9a98c0; margin: 0 0 28px; font-weight: bold; }
   .hero {
-    background: linear-gradient(135deg, #3b1fb8, #5b2bd6);
-    border: 1px solid #6d4df0; border-radius: 18px;
-    padding: 18px 26px; margin-bottom: 30px;
-    box-shadow: 0 0 40px rgba(124,58,237,.35);
+    background: #4a2bc9; border: 1px solid #6d4df0; border-radius: 16px;
+    padding: 18px 24px; margin-bottom: 28px;
   }
-  .hero strong { display: block; font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-style: italic; }
-  .hero span { color: #cfc6ff; font-size: .95rem; }
-  .countdown { display: flex; gap: clamp(8px, 2.5vw, 22px); flex-wrap: wrap; justify-content: center; }
-  .box {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; min-width: 92px;
-  }
-  .num {
-    display: block; font-size: clamp(2rem, 9vw, 4.2rem); font-weight: 800; font-style: italic;
-    font-variant-numeric: tabular-nums; color: var(--text);
-  }
-  .label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
-  .bar {
-    margin-top: 34px; width: min(420px, 100%); height: 8px; border-radius: 99px;
-    background: var(--line); overflow: hidden;
-  }
-  .bar i {
-    display: block; height: 100%; width: 0%;
-    background: linear-gradient(90deg, var(--violet), var(--violet-hi));
-    box-shadow: 0 0 14px var(--violet-hi);
-  }
-  .done {
-    display: inline-block; padding: 18px 40px; border-radius: 14px; font-weight: 800;
-    font-style: italic; font-size: 1.6rem;
-    background: linear-gradient(90deg, var(--violet), var(--violet-hi));
-    box-shadow: 0 0 40px rgba(168,85,247,.6);
-  }
+  .hero b { display: block; font-size: 26px; font-style: italic; margin-bottom: 4px; }
+  .hero span { color: #d6ceff; font-size: 16px; }
+  .countdown { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .box { background: #12121f; border: 1px solid #26264a; border-radius: 14px; padding: 16px 10px; width: 100px; }
+  .num { display: block; font-size: 44px; font-weight: 900; font-style: italic; }
+  .label { font-size: 12px; color: #9a98c0; text-transform: uppercase; letter-spacing: 2px; }
+  .bar { margin: 28px auto 0; max-width: 420px; height: 8px; border-radius: 99px; background: #26264a; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: #a855f7; }
   .about {
-    margin-top: 44px; width: min(640px, 100%); text-align: left;
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    margin-top: 40px; text-align: left; background: #12121f;
+    border: 1px solid #26264a; border-radius: 16px; padding: 24px;
   }
-  .about h2 { margin: 0 0 10px; font-size: 1.5rem; font-style: italic; font-weight: 900; text-transform: uppercase; }
-  .about p { color: var(--muted); line-height: 1.6; margin: 0 0 14px; font-size: 1rem; }
-  .about ul { margin: 0 0 16px; padding-left: 20px; color: var(--text); line-height: 1.8; }
-  .about li::marker { color: var(--violet-hi); }
-  .warn { color: #fbbf24; font-weight: 700; font-size: .95rem; margin: 0; }
+  .about h2 { margin: 0 0 10px; font-size: 24px; font-style: italic; text-transform: uppercase; color: #ffffff; }
+  .about p { color: #b7b5d6; line-height: 1.6; margin: 0 0 14px; font-size: 16px; }
+  .about ul { margin: 0 0 16px; padding-left: 22px; color: #f4f3ff; line-height: 1.8; font-size: 16px; }
+  .warn { color: #fbbf24 !important; font-weight: bold; margin: 0 !important; }
+  .done { display: block; padding: 18px; border-radius: 14px; font-weight: 900; font-style: italic; font-size: 26px; background: #7c3aed; }
+  @media (max-width: 480px) { h1 { font-size: 44px; } .box { width: 78px; } .num { font-size: 32px; } }
 </style>
 </head>
 <body>
+<div class="wrap">
   <span class="badge">Bald verfügbar</span>
   <h1>XONO X4</h1>
-  <p class="step">Die Seite kommt am 30.12. raus</p>
+  <p class="sub">Die Seite kommt am 30.12. raus</p>
 
   <div class="hero">
-    <strong>Online am 30.12.</strong>
+    <b>Online am 30.12.</b>
     <span>Nur für G3 und ZT3</span>
   </div>
 
   <div class="countdown" id="countdown">
-    <div class="box"><span class="num" id="d">0</span><span class="label">Tage</span></div>
-    <div class="box"><span class="num" id="h">00</span><span class="label">Stunden</span></div>
-    <div class="box"><span class="num" id="m">00</span><span class="label">Minuten</span></div>
-    <div class="box"><span class="num" id="s">00</span><span class="label">Sekunden</span></div>
+    <div class="box"><span class="num" id="d">--</span><span class="label">Tage</span></div>
+    <div class="box"><span class="num" id="h">--</span><span class="label">Stunden</span></div>
+    <div class="box"><span class="num" id="m">--</span><span class="label">Minuten</span></div>
+    <div class="box"><span class="num" id="s">--</span><span class="label">Sekunden</span></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
 
-  <section class="about">
+  <div class="about">
     <h2>CFW Builder</h2>
     <p>Der CFW Builder ist ein Werkzeug, mit dem du dir deine eigene Custom Firmware (CFW) für den Ninebot Max G3 und den ZT3 zusammenstellst. Du wählst deinen Roller, stellst alles nach deinen Wünschen ein und bekommst am Ende eine fertige Firmware-ZIP-Datei zum Flashen.</p>
     <ul>
-      <li>Roller auswählen: Max G3 oder ZT3</li>
-      <li>Einstellungen bequem per Regler anpassen, zum Beispiel Feldschwächung mit Stärke, Einsatzgeschwindigkeit und Rampe</li>
+      <li>Roller auswählen</li>
+      <li>Einstellungen per Regler anpassen, zum Beispiel Feldschwächung mit Stärke, Einsatzgeschwindigkeit und Rampe</li>
       <li>Früheres Einsetzen bei niedrigem Akku mit eigener Schwelle</li>
-      <li>Fertige Presets nutzen und eigene Presets speichern</li>
-      <li>Mit einem Klick die ZIP-Datei erstellen</li>
+      <li>Presets nutzen und eigene speichern</li>
+      <li>Die ZIP-Datei mit einem Klick erstellen</li>
     </ul>
     <p class="warn">Nur auf abgesperrtem oder privatem Gelände testen.</p>
-  </section>
+  </div>
+</div>
 
 <script>
-  // Ziel: 30.12.2026, 00:00 Uhr (lokale Zeit des Besuchers)
   var target = new Date(2026, 11, 30, 0, 0, 0).getTime();
   var start = new Date(2026, 11, 19, 0, 0, 0).getTime();
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function tick() {
-    var now = Date.now(), diff = target - now;
+    var now = new Date().getTime(), diff = target - now;
     if (diff <= 0) {
       document.getElementById("countdown").innerHTML = "<span class='done'>Jetzt online!</span>";
       document.getElementById("bar").style.width = "100%";
       return;
     }
     var s = Math.floor(diff / 1000);
-    document.getElementById("d").textContent = Math.floor(s / 86400);
-    document.getElementById("h").textContent = pad(Math.floor(s % 86400 / 3600));
-    document.getElementById("m").textContent = pad(Math.floor(s % 3600 / 60));
-    document.getElementById("s").textContent = pad(s % 60);
-    var p = Math.min(100, Math.max(0, (now - start) / (target - start) * 100));
-    document.getElementById("bar").style.width = p + "%";
+    document.getElementById("d").innerHTML = Math.floor(s / 86400);
+    document.getElementById("h").innerHTML = pad(Math.floor((s % 86400) / 3600));
+    document.getElementById("m").innerHTML = pad(Math.floor((s % 3600) / 60));
+    document.getElementById("s").innerHTML = pad(s % 60);
+    var p = (now - start) / (target - start) * 100;
+    document.getElementById("bar").style.width = Math.min(100, Math.max(0, p)) + "%";
     setTimeout(tick, 1000);
   }
   tick();
