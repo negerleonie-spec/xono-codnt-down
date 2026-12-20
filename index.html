@@ -78,8 +78,47 @@
     background: linear-gradient(90deg, var(--violet), var(--violet-hi));
     box-shadow: 0 0 40px rgba(168,85,247,.6);
   }
+  /* Neue Zugang-Box */
+  .join-box {
+    margin-top: 34px; width: min(520px, 100%);
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; text-align: left;
+    box-shadow: 0 0 30px rgba(124,58,237,.18);
+  }
+  .join-box h3 {
+    margin: 0 0 10px; font-size: 1.15rem; font-style: italic; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .join-box p {
+    margin: 0 0 16px; color: var(--muted); font-size: .92rem; line-height: 1.5;
+  }
+  .check-row {
+    display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.35);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;
+    transition: border-color .2s, background .2s;
+  }
+  .check-row:hover { border-color: var(--violet-hi); }
+  .check-row input[type="checkbox"] {
+    width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--violet-hi);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .check-row span { font-size: .95rem; color: var(--text); line-height: 1.4; }
+  .discord-btn {
+    display: block; width: 100%; padding: 14px 20px; border: none; border-radius: 12px;
+    font-size: 1rem; font-weight: 800; font-style: italic; text-transform: uppercase;
+    letter-spacing: .04em; color: #fff; cursor: not-allowed; opacity: .45;
+    background: linear-gradient(90deg, var(--violet), var(--violet-hi));
+    transition: opacity .2s, transform .15s, box-shadow .2s;
+  }
+  .discord-btn.active {
+    cursor: pointer; opacity: 1;
+    box-shadow: 0 0 24px rgba(168,85,247,.5);
+  }
+  .discord-btn.active:hover { transform: translateY(-1px); }
+
   .about {
-    margin-top: 44px; width: min(640px, 100%); text-align: left;
+    margin-top: 34px; width: min(640px, 100%); text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
   }
   .about h2 { margin: 0 0 10px; font-size: 1.5rem; font-style: italic; font-weight: 900; text-transform: uppercase; }
@@ -107,6 +146,23 @@
   </div>
   <div class="bar"><i id="bar"></i></div>
 
+  <!-- Zugang & Discord -->
+  <section class="join-box">
+    <h3>Zugang sichern</h3>
+    <p>1. Haken unten setzen &amp; auf den Button klicken.<br>
+       2. Im Discord-Server <strong>SegwayWorld</strong> im Kanal auf den <strong>„Ich bin dabei“-Haken</strong> klicken.<br>
+       3. Sobald der Countdown abläuft, bekommst du dort den Zugang zur richtigen Seite.</p>
+
+    <label class="check-row" for="confirmCheck">
+      <input type="checkbox" id="confirmCheck">
+      <span><strong>Ich bin dabei!</strong> Ich trete dem Discord bei und bestätige dort im Kanal per Haken, um Zugang zu erhalten.</span>
+    </label>
+
+    <button class="discord-btn" id="discordBtn" disabled>
+      Weiter zum Discord-Server
+    </button>
+  </section>
+
   <section class="about">
     <h2>CFW Builder</h2>
     <p>Der CFW Builder ist ein Werkzeug, mit dem du dir deine eigene Custom Firmware (CFW) für den Ninebot Max G3 und den ZT3 zusammenstellst. Du wählst deinen Roller, stellst alles nach deinen Wünschen ein und bekommst am Ende eine fertige Firmware-ZIP-Datei zum Flashen.</p>
@@ -121,9 +177,27 @@
   </section>
 
 <script>
-  // Ziel: 30.12.2026, 00:00 Uhr (lokale Zeit des Besuchers)
-  var target = new Date(2026, 11, 30, 0, 0, 0).getTime();
-  var start = new Date(2026, 11, 19, 0, 0, 0).getTime();
+  // === HIER DEINEN DISCORD-EINLADUNGSLINK EINTRAGEN ===
+  var DISCORD_INVITE = "https://discord.gg/33wRSVjpWw";
+
+  // Checkbox & Button Logik
+  var check = document.getElementById("confirmCheck");
+  var btn = document.getElementById("discordBtn");
+
+  check.addEventListener("change", function () {
+    btn.disabled = !check.checked;
+    btn.classList.toggle("active", check.checked);
+  });
+
+  btn.addEventListener("click", function () {
+    if (!check.checked) return;
+    window.location.href = DISCORD_INVITE;
+  });
+
+  // Ziel: 30.12.2026, 00:00 Uhr (deutsche Zeit CET)
+  var target = new Date("2026-12-30T00:00:00+01:00").getTime();
+  var start  = new Date("2026-12-19T00:00:00+01:00").getTime();
+
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function tick() {
     var now = Date.now(), diff = target - now;
@@ -139,7 +213,7 @@
     document.getElementById("s").textContent = pad(s % 60);
     var p = Math.min(100, Math.max(0, (now - start) / (target - start) * 100));
     document.getElementById("bar").style.width = p + "%";
-    setTimeout(tick, 1000);
+    setTimeout(tick, 1000 - (Date.now() % 1000));
   }
   tick();
 </script>
